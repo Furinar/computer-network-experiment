@@ -1,0 +1,66 @@
+use crate::model::ProviderPreset;
+
+pub fn get_presets() -> Vec<ProviderPreset> {
+    vec![
+        ProviderPreset {
+            id: "qq".to_string(),
+            name: "QQ 邮箱".to_string(),
+            smtp_host: "smtp.qq.com".to_string(),
+            smtp_port: 465,
+            pop3_host: "pop.qq.com".to_string(),
+            pop3_port: 995,
+            smtp_encryption: "ssl".to_string(),
+            pop3_encryption: "ssl".to_string(),
+        },
+        ProviderPreset {
+            id: "163".to_string(),
+            name: "网易 163".to_string(),
+            smtp_host: "smtp.163.com".to_string(),
+            smtp_port: 465,
+            pop3_host: "pop.163.com".to_string(),
+            pop3_port: 995,
+            smtp_encryption: "ssl".to_string(),
+            pop3_encryption: "ssl".to_string(),
+        },
+        ProviderPreset {
+            id: "126".to_string(),
+            name: "网易 126".to_string(),
+            smtp_host: "smtp.126.com".to_string(),
+            smtp_port: 465,
+            pop3_host: "pop.126.com".to_string(),
+            pop3_port: 995,
+            smtp_encryption: "ssl".to_string(),
+            pop3_encryption: "ssl".to_string(),
+        },
+        ProviderPreset {
+            id: "gmail".to_string(),
+            name: "Gmail".to_string(),
+            smtp_host: "smtp.gmail.com".to_string(),
+            smtp_port: 465,
+            pop3_host: "pop.gmail.com".to_string(),
+            pop3_port: 995,
+            smtp_encryption: "ssl".to_string(),
+            pop3_encryption: "ssl".to_string(),
+        },
+        ProviderPreset {
+            id: "outlook".to_string(),
+            name: "Outlook".to_string(),
+            smtp_host: "smtp.office365.com".to_string(),
+            smtp_port: 587,
+            pop3_host: "outlook.office365.com".to_string(),
+            pop3_port: 995,
+            smtp_encryption: "starttls".to_string(),
+            pop3_encryption: "ssl".to_string(),
+        },
+        ProviderPreset {
+            id: "custom".to_string(),
+            name: "自定义".to_string(),
+            smtp_host: String::new(),
+            smtp_port: 465,
+            pop3_host: String::new(),
+            pop3_port: 995,
+            smtp_encryption: "ssl".to_string(),
+            pop3_encryption: "ssl".to_string(),
+        },
+    ]
+}

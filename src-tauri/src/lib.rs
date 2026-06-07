@@ -1,22 +1,48 @@
-// Learn more about Tauri commands at https://tauri.app/develop/calling-rust/
-use tauri::{AppHandle, Emitter};
+mod commands;
+mod credential;
+mod email;
+mod error;
+mod model;
+mod provider;
 
-#[tauri::command]
-fn greet(name: &str) -> String {
-    format!("Hello, {}! You've been greeted from Rust!", name)
-}
-
-#[tauri::command]
-fn hello(app: AppHandle) -> String {
-    app.emit("test-event", "hello from rust").unwrap();
-    "Hello from Rust!".into()
-}
+use commands::AppState;
+use std::fs;
+use tauri::Manager;
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_opener::init())
-        .invoke_handler(tauri::generate_handler![greet, hello])
+        .plugin(tauri_plugin_dialog::init())
+        .setup(|app| {
+            let data_dir = app
+                .path()
+                .app_data_dir()
+                .expect("无法获取应用数据目录");
+            fs::create_dir_all(&data_dir).expect("无法创建数据目录");
+
+            let state = AppState::new(data_dir);
+            state.load();
+            app.manage(state);
+            Ok(())
+        })
+        .invoke_handler(tauri::generate_handler![
+            commands::get_provider_presets,
+            commands::add_account,
+            commands::remove_account,
+            commands::get_accounts,
+            commands::switch_account,
+            commands::update_account,
+            commands::verify_account,
+            commands::send_email,
+            commands::fetch_emails,
+            commands::fetch_email_detail,
+            commands::mark_email_read,
+            commands::save_credential,
+            commands::get_credential,
+            commands::delete_credential,
+            commands::get_sent_emails,
+        ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
